@@ -2,8 +2,8 @@
   "name": "web-growth-guard",
   "displayName": "Web Growth Guard",
   "publisher": "autominhlinh",
-  "description": "Check HTML for SEO mistakes while editing. Compare two translations and spot missing hreflang return links locally.",
-  "version": "0.2.0",
+  "description": "Check HTML SEO in VS Code as you type. Find noindex, canonical changes, missing hreflang return links and image alt text. Works offline.",
+  "version": "0.2.1",
   "license": "MIT",
   "engines": {
     "vscode": "^1.85.0"
@@ -111,11 +111,20 @@
   },
   "homepage": "https://autominhlinh.github.io/web-growth-guard-vscode/",
   "keywords": [
-    "html",
     "seo",
-    "hreflang",
+    "html",
+    "technical seo",
+    "noindex",
     "canonical",
-    "accessibility"
+    "hreflang",
+    "alt text",
+    "accessibility",
+    "wordpress",
+    "meta tags",
+    "open graph",
+    "json-ld",
+    "localization",
+    "offline"
   ],
   "pricing": "Free",
   "galleryBanner": {

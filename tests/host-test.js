@@ -20,7 +20,7 @@ async function run(){
  let phase='activation';
  try{
  const ext=v.extensions.getExtension('autominhlinh.web-growth-guard');
- record('installed VSIX found',ext && ext.packageJSON.version==='0.2.0' && path.basename(ext.extensionPath).toLowerCase()==='autominhlinh.web-growth-guard-0.2.0');
+ record('installed VSIX found',ext && ext.packageJSON.version==='0.2.1' && path.basename(ext.extensionPath).toLowerCase()==='autominhlinh.web-growth-guard-0.2.1');
  const wp=await open(fixture.wp);
  await until(()=>ext.isActive,'HTML activates installed extension');
  await until(()=>has(wp.document,'NOINDEX'),'live detects noindex');

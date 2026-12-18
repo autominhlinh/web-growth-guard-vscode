@@ -1,10 +1,14 @@
 # Web Growth Guard for VS Code
 
-Check static HTML in VS Code as you type. See which line blocks indexing, compare two translations for missing hreflang links, or catch an unexpected canonical before you ship. Free, open source and local.
+Run local SEO checks on static HTML in VS Code as you type. See which line blocks indexing, compare two translations for missing hreflang links, or catch an unexpected canonical before you ship. Free, open source and local.
 
 [Interactive demo](https://autominhlinh.github.io/web-growth-guard-vscode/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard-vscode/vi/) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build) · [Privacy](https://autominhlinh.github.io/web-growth-guard-vscode/privacy.html) · [Privacy in Vietnamese](https://autominhlinh.github.io/web-growth-guard-vscode/privacy-vi.html)
 
 ![Illustration of two findings in a sample tea journal page](docs/preview.png)
+
+## Check a WordPress export before release
+
+[Walk through a noindex tag and a broken hreflang pair](https://autominhlinh.github.io/web-growth-guard-vscode/guides/wordpress-seo-checks/) with four fictional HTML files. Start with the staging page, then compare English and Vietnamese exports. The checker reads the HTML open in your editor. It cannot inspect HTTP headers or change WordPress settings.
 
 ## Find your first two issues
 
@@ -16,7 +20,7 @@ Try [en.html](examples/en.html) and [vi-missing.html](examples/vi-missing.html) 
 
 ## Dùng thử bằng tiếng Việt
 
-1. Nếu đã cài tiện ích, chuyển sang bước 2. Nếu cần tự đóng gói, làm theo mục [Local build](#local-build) rồi cài bằng **Install from VSIX…** trong Extensions.
+1. [Cài miễn phí từ Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard). Nếu đã cài, chuyển sang bước 2. Nếu cần tự đóng gói, làm theo mục [Local build](#local-build) rồi cài bằng **Install from VSIX…** trong Extensions.
 2. Nhấn Ctrl+Shift+P rồi chọn **Web Growth Guard: Open an example with mistakes**. Tệp mẫu chưa lưu chứa hai vấn đề, một thẻ robots có noindex và một ảnh thiếu alt.
 3. Nhấn Ctrl+Shift+M để mở Problems. Chọn từng dòng để tới vị trí cần xem. Chỉ bỏ noindex nếu muốn cho phép lập chỉ mục. Mô tả ảnh có ý nghĩa. Với ảnh trang trí có thể dùng alt rỗng.
    Di chuột lên cảnh báo hoặc nhấn Ctrl+. rồi chọn hướng dẫn Web Growth Guard. Tiện ích chỉ giải thích, bạn tự quyết định cách sửa.
@@ -61,7 +65,7 @@ npm run build
 npm run package:local
 ```
 
-In VS Code, open Extensions, choose **Install from VSIX…** and select the locally built `web-growth-guard-0.2.0.vsix`. Install only from a trusted checkout. Keep editor security checks enabled. To view the illustrated page locally, open `docs/index.html` in your browser.
+In VS Code, open Extensions, choose **Install from VSIX…** and select the locally built `web-growth-guard-0.2.1.vsix`. Install only from a trusted checkout. Keep editor security checks enabled. To view the illustrated page locally, open `docs/index.html` in your browser.
 
 The optional `npm run test:host` step downloads VS Code 1.148.0 and tests the installed package in an isolated profile. On a headless Linux runner, use `xvfb-run -a npm run test:host`. Use a fresh checkout for host tests.
 
@@ -69,4 +73,4 @@ The optional `npm run test:host` step downloads VS Code 1.148.0 and tests the in
 
 [Open an issue](https://github.com/autominhlinh/web-growth-guard-vscode/issues) with a minimal fictional snippet, OS, VS Code version, expected and observed result. Remove real addresses, tokens, personal data and private paths. For checking built pages outside the editor, see [Web Growth Guard](https://github.com/autominhlinh/web-growth-guard).
 
-Version 0.2.0 · Free · MIT license. See THIRD_PARTY_NOTICES.txt for bundled libraries.
+Version 0.2.1 · Free · MIT license. See THIRD_PARTY_NOTICES.txt for bundled libraries.
