@@ -109,7 +109,7 @@
   "bugs": {
     "url": "https://github.com/autominhlinh/web-growth-guard-vscode/issues"
   },
-  "homepage": "https://github.com/autominhlinh/web-growth-guard-vscode#readme",
+  "homepage": "https://autominhlinh.github.io/web-growth-guard-vscode/",
   "keywords": [
     "html",
     "seo",
@@ -121,12 +121,5 @@
   "galleryBanner": {
     "color": "#142746",
     "theme": "dark"
-  },
-  "badges": [
-    {
-      "url": "https://github.com/autominhlinh/web-growth-guard-vscode/actions/workflows/checks.yml/badge.svg",
-      "href": "https://github.com/autominhlinh/web-growth-guard-vscode/actions/workflows/checks.yml",
-      "description": "CI"
-    }
-  ]
+  }
 }

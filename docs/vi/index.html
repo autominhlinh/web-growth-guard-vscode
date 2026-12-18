@@ -1,1 +1,116 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Web Growth Guard cho VS Code</title><style>body{margin:0;background:#edf2ff;color:#142746;font:18px/1.55 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:4rem 1.25rem}h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1}a{color:#284bce}section{background:#fff;padding:1.5rem;margin-top:2rem;border:1px solid #bdceef}code{background:#edf2ff;padding:.1rem .3rem}</style></head><body><main><p><a href="../index.html">English</a> · <a href="privacy-vi.html">Quyền riêng tư</a></p><h1>Kiểm tra HTML ngay trong VS Code.</h1><p>Phát hiện noindex, canonical bất thường, thiếu alt và liên kết hreflang chưa khớp khi bạn đang viết. Miễn phí, mã nguồn mở MIT và xử lý tại máy.</p><section><h2>Bắt đầu</h2><ol><li>Build và cài VSIX từ một checkout đáng tin cậy.</li><li>Mở Command Palette rồi chạy <strong>Web Growth Guard: Open an example with mistakes</strong>.</li><li>Mở Problems và chọn cảnh báo để xem hướng dẫn tiếng Việt.</li></ol></section><section><h2>Không gửi nội dung ra ngoài</h2><p>Tiện ích xử lý buffer trong bộ nhớ, không telemetry, không server và không tự sửa tệp. Xem <a href="privacy-vi.html">chính sách riêng tư</a>.</p></section><p><a href="https://github.com/autominhlinh/web-growth-guard-vscode">Xem mã nguồn và CI</a> · <a href="https://github.com/autominhlinh/web-growth-guard-vscode/issues">Gửi phản hồi kỹ thuật</a></p></main></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Thử kiểm tra HTML với hai cảnh báo mẫu của Web Growth Guard cho VS Code.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard-vscode/vi/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard-vscode/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard-vscode/vi/">
+<title>Web Growth Guard cho VS Code</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2ff;color:#142746;font:18px/1.55 "Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1220px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding:27px 0;font-weight:650}
+header img{width:42px;vertical-align:middle;margin-right:8px}
+a{color:#284bce;text-underline-offset:.19em}
+:focus-visible{outline:4px solid #cc571c;outline-offset:4px}
+.hero,article{display:grid;grid-template-columns:40fr 60fr;gap:5%;align-items:center;padding:74px 0}
+h1,h2,p{margin:0 0 22px}
+h1{font-size:clamp(54px,5.65vw,86px);line-height:1.01;letter-spacing:-.06em;font-weight:720}
+h2{font-size:36px;line-height:1.1;letter-spacing:-.04em}
+.intro p{max-width:37ch;font-size:20px}
+button{border:0;background:#284bce;color:white;font:inherit;font-weight:650;border-radius:8px;cursor:pointer;padding:14px 21px}
+button:hover{background:#183599}
+.intro a{display:inline-block;padding:12px}
+.editor{background:#142746;color:white;border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 16px 0 #cbd9ff}
+.row{padding:15px 24px;background:#22395f;font-size:16px}
+.row span{color:#d1dcfa}
+.code{position:relative;padding:27px 0;font:clamp(13px,1.23vw,18px)/2 "Cascadia Mono",Consolas,monospace;color:#dce9ff}
+.line{padding:0 20px 0 56px;position:relative;white-space:pre-wrap;overflow-wrap:anywhere}
+.line:before{content:attr(data-n);position:absolute;left:17px;color:#93acda}
+i{color:#6be5cf;font-style:normal}
+em{color:#ffbf83;font-style:normal;text-decoration:underline wavy #ffbf83;text-underline-offset:5px}
+svg{position:absolute;width:14%;bottom:15%;right:2%}
+.findings{border-top:1px solid #47628b;padding:17px 24px 24px;font-size:16px}
+.findings div{margin-top:10px}
+b{color:#ffbf83}
+.good{color:#6be5cf}
+article{border-top:1px solid #bdceef;grid-template-columns:56fr 44fr}
+video{width:100%;border-radius:12px;background:#142746}
+footer{padding:24px 0;border-top:1px solid #bdceef;font-size:16px}
+small{display:block;margin-top:21px}
+.film main,.film header{width:90%}
+.film .hero{padding:20px 0;gap:4%}
+.film h1{font-size:66px}
+.film .intro p{font-size:26px}
+.film .code{font-size:18px}
+.film .findings,.film .row{font-size:20px}
+.film header{font-size:22px;padding:42px 0}
+.film article,.film footer,.film button,.film a,.film small{display:none}
+@media(max-width:1050px){svg{display:none}.hero,article{grid-template-columns:1fr;gap:36px;padding:38px 0}.intro p{max-width:56ch}.code{font-size:17px}}
+@media(max-width:600px){body,header,.row,footer{font-size:15px}header img{width:29px;margin-right:4px}header{gap:4px}.code{font-size:13px}.intro p{font-size:18px}.line{padding:0 10px 0 36px}.line:before{left:8px}.findings,.row{padding:14px}.hero{padding-top:20px}h1{font-size:46px}footer{flex-wrap:wrap}}
+header,footer{flex-wrap:wrap}nav{display:flex;gap:1rem;flex-wrap:wrap}footer a{display:inline-block}h1{font-size:clamp(44px,5.1vw,72px)}.code{font-size:clamp(13px,1.16vw,17px)}
+@media(max-width:600px){.code{font-size:13px}h1{font-size:42px}header{gap:14px}footer{gap:12px}}
+</style>
+</head>
+<body>
+<header><div><img src="../mark128.png" alt="">Web Growth Guard</div><nav><a href="../" lang="en">English</a><a href="https://github.com/autominhlinh/web-growth-guard-vscode">Mã nguồn</a></nav></header>
+<main>
+<section class="hero">
+<div class="intro">
+<h1>Trang này có nên xuất hiện trên Google?</h1>
+<p>Phát hiện thẻ noindex ngay khi soạn HTML trong VS Code. Thử thêm mô tả ảnh và xem cảnh báo nào còn lại.</p>
+<button type="button" aria-controls="sample">Thêm mô tả ảnh mẫu</button>
+<a href="#watch">Xem video</a>
+<small>Miễn phí trên VS Code cho máy tính. Hướng dẫn bằng tiếng Anh và tiếng Việt. Không cần tài khoản để kiểm tra.</small>
+</div>
+<div class="editor" id="sample">
+<div class="row"><strong>tea-journal.html</strong><span>Ví dụ minh họa</span></div>
+<div class="code">
+<div class="line" data-n="03">&lt;head&gt;</div>
+<div class="line" data-n="04">  &lt;title&gt;Tea journal&lt;/title&gt;</div>
+<div class="line" data-n="05">  …</div>
+<div class="line" data-n="07">  &lt;meta name=<i>"robots"</i> content=<em>"noindex"</em>&gt;</div>
+<div class="line" data-n="08">&lt;/head&gt;</div>
+<div class="line" data-n="09">&lt;body&gt;</div>
+<div class="line" data-n="10">  &lt;h1&gt;Tea journal&lt;/h1&gt;</div>
+<div class="line" data-n="11" id="img">  <em>&lt;img src="cup.png"&gt;</em></div>
+<div class="line" data-n="12">&lt;/body&gt;</div>
+<svg viewBox="0 0 150 154" aria-hidden="true">
+<path d="M55 50Q35 33 55 14M84 50Q66 38 84 28" stroke="#6be5cf" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="68" cy="132" rx="65" ry="11" fill="#6583bc"/>
+<path d="M110 78C155 57 151 119 107 111" stroke="white" stroke-width="10" fill="none"/>
+<path d="M16 66H120Q117 133 68 133Q19 133 16 66" fill="white"/>
+<ellipse cx="68" cy="66" rx="49" ry="10" stroke="white" stroke-width="6" fill="#9dd579"/>
+<path d="M52 87Q78 87 79 112Q52 113 52 87" fill="#284bce"/>
+</svg>
+</div>
+<div class="findings" aria-live="polite"><strong id="count">2 cảnh báo</strong><div><b>Dòng 7</b> · Kiểm tra xem bạn có muốn chặn lập chỉ mục.</div><div id="note"><b>Dòng 11</b> · Mô tả ảnh nếu ảnh truyền tải thông tin.</div></div>
+</div>
+</section>
+<article id="watch">
+<video controls playsinline preload="none" poster="../preview.png" aria-label="Video minh họa kiểm tra HTML với hướng dẫn bằng chữ tiếng Anh" src="../demo.mp4"></video>
+<div><h2>Thử trong VS Code</h2><p>Cài Web Growth Guard từ gói VSIX đáng tin cậy, sau đó chạy <strong>Web Growth Guard: Open an example with mistakes</strong>. Di chuột lên thẻ ảnh để đọc hướng dẫn. Giữ noindex nếu muốn bản xem trước không xuất hiện trong kết quả tìm kiếm.</p>
+<p>Mở hai bản dịch HTML cạnh nhau để kiểm tra liên kết hreflang hai chiều. Chọn vi trong webGrowthGuard.language để đọc hướng dẫn tiếng Việt.</p>
+<a href="https://github.com/autominhlinh/web-growth-guard-vscode#local-build">Đóng gói từ mã nguồn</a></div>
+</article>
+</main>
+<footer><a href="../privacy-vi.html">Quyền riêng tư</a><a href="https://autominhlinh.github.io/web-growth-guard/vi/">Bộ công cụ Web Growth Guard</a><a href="https://github.com/autominhlinh/web-growth-guard-vscode/issues">Báo lỗi kỹ thuật</a></footer>
+<script>
+const btn=document.querySelector('button');
+const line=document.querySelector('#img'),note=document.querySelector('#note');
+const start=line.innerHTML,warning=note.innerHTML;
+let repaired=false;
+btn.onclick=()=>{
+  repaired=!repaired;
+  line.innerHTML=repaired?'  &lt;img src=<i>"cup.png"</i>\n       alt=<i>"Green tea in a white cup"</i>&gt;':start;
+  note.innerHTML=repaired?'<span class="good">Dòng 11 · Đã thêm mô tả ảnh.</span>':warning;
+  document.querySelector('#count').textContent=repaired?'1 cảnh báo':'2 cảnh báo';
+  btn.textContent=repaired?'Đặt lại ví dụ':'Thêm mô tả ảnh mẫu';
+};
+</script>
+</body>
+</html>

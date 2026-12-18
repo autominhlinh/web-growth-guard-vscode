@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Try an interactive HTML review with two sample findings from Web Growth Guard for VS Code.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard-vscode/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard-vscode/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard-vscode/vi/">
 <title>Web Growth Guard for VS Code</title>
 <style>
 *{box-sizing:border-box}
@@ -49,10 +52,12 @@ small{display:block;margin-top:21px}
 .film article,.film footer,.film button,.film a,.film small{display:none}
 @media(max-width:1050px){svg{display:none}.hero,article{grid-template-columns:1fr;gap:36px;padding:38px 0}.intro p{max-width:56ch}.code{font-size:17px}}
 @media(max-width:600px){body,header,.row,footer{font-size:15px}header img{width:29px;margin-right:4px}header{gap:4px}.code{font-size:13px}.intro p{font-size:18px}.line{padding:0 10px 0 36px}.line:before{left:8px}.findings,.row{padding:14px}.hero{padding-top:20px}h1{font-size:46px}footer{flex-wrap:wrap}}
+header,footer{flex-wrap:wrap}nav{display:flex;gap:1rem;flex-wrap:wrap}footer a{display:inline-block}h1{font-size:clamp(44px,5.1vw,72px)}.code{font-size:clamp(13px,1.16vw,17px)}
+@media(max-width:600px){.code{font-size:13px}h1{font-size:42px}header{gap:14px}footer{gap:12px}}
 </style>
 </head>
 <body>
-<header><div><img src="../mark128.png" alt="">Web Growth Guard</div><a href="https://github.com/autominhlinh/web-growth-guard-vscode">View source</a></header>
+<header><div><img src="mark128.png" alt="">Web Growth Guard</div><nav><a href="vi/" lang="vi">Tiếng Việt</a><a href="https://github.com/autominhlinh/web-growth-guard-vscode">View source</a></nav></header>
 <main>
 <section class="hero">
 <div class="intro">
@@ -88,12 +93,12 @@ small{display:block;margin-top:21px}
 </section>
 <article id="watch">
 <video controls playsinline preload="none" poster="preview.png" aria-label="Illustrated review of a sample HTML page with on-screen text" src="demo.mp4"></video>
-<div><h2>Try it in your editor</h2><p>Build the VSIX, install it locally and run <strong>Web Growth Guard: Open an example with mistakes</strong>. Hover over the image and add a description. Keep noindex on previews you want excluded from search.</p>
+<div><h2>Try it in your editor</h2><p>Install Web Growth Guard from a trusted VSIX, then run <strong>Web Growth Guard: Open an example with mistakes</strong>. Hover over the image and add a description. Keep noindex on previews you want excluded from search.</p>
 <p>For translated pages, open two HTML files side by side to check for missing return links.</p>
 <a href="https://github.com/autominhlinh/web-growth-guard-vscode#local-build">Build from source</a></div>
 </article>
 </main>
-<footer><span>Checks run in memory. No extension telemetry.</span><a href="https://github.com/autominhlinh/web-growth-guard-vscode/issues">Report a technical issue</a></footer>
+<footer><a href="privacy.html">Privacy</a><a href="https://autominhlinh.github.io/web-growth-guard/">Web Growth Guard tools</a><a href="https://github.com/autominhlinh/web-growth-guard-vscode/issues">Report a technical issue</a></footer>
 <script>
 const btn=document.querySelector('button');
 const line=document.querySelector('#img'),note=document.querySelector('#note');

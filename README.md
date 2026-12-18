@@ -2,13 +2,13 @@
 
 Check static HTML in VS Code as you type. See which line blocks indexing, compare two translations for missing hreflang links, or catch an unexpected canonical before you ship. Free, open source and local.
 
-[Illustrated walkthrough](docs/preview.png) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build) · [Privacy](docs/privacy.html) · [Privacy in Vietnamese](docs/privacy-vi.html)
+[Interactive demo](https://autominhlinh.github.io/web-growth-guard-vscode/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard-vscode/vi/) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build) · [Privacy](https://autominhlinh.github.io/web-growth-guard-vscode/privacy.html) · [Privacy in Vietnamese](https://autominhlinh.github.io/web-growth-guard-vscode/privacy-vi.html)
 
 ![Illustration of two findings in a sample tea journal page](docs/preview.png)
 
 ## Find your first two issues
 
-1. Build and install the VSIX below. Open the Command Palette and run **Web Growth Guard: Open an example with mistakes**.
+1. If you already installed Web Growth Guard, skip the build steps. Otherwise, follow [Local build](#local-build). Open the Command Palette and run **Web Growth Guard: Open an example with mistakes**.
 2. Open **Problems**. Select the image warning and hover over the tag, or use Quick Fix (Ctrl+. on Windows and Linux, Cmd+. on macOS) and choose **Web Growth Guard · Explain image text**. The guide explains what to write. You edit the document yourself.
 3. Add `alt="Green tea in a white cup"` to the sample image. The count should fall from two to one with live checks on. Keep `noindex` if the preview should stay out of search results. It does not protect confidential content.
 
@@ -16,7 +16,7 @@ Try [en.html](examples/en.html) and [vi-missing.html](examples/vi-missing.html) 
 
 ## Dùng thử bằng tiếng Việt
 
-1. Mở Extensions trong VS Code, chọn dấu ba chấm, chọn **Install from VSIX…** và mở gói đã tải về.
+1. Nếu đã cài tiện ích, chuyển sang bước 2. Nếu cần tự đóng gói, làm theo mục [Local build](#local-build) rồi cài bằng **Install from VSIX…** trong Extensions.
 2. Nhấn Ctrl+Shift+P rồi chọn **Web Growth Guard: Open an example with mistakes**. Tệp mẫu chưa lưu chứa hai vấn đề, một thẻ robots có noindex và một ảnh thiếu alt.
 3. Nhấn Ctrl+Shift+M để mở Problems. Chọn từng dòng để tới vị trí cần xem. Chỉ bỏ noindex nếu muốn cho phép lập chỉ mục. Mô tả ảnh có ý nghĩa. Với ảnh trang trí có thể dùng alt rỗng.
    Di chuột lên cảnh báo hoặc nhấn Ctrl+. rồi chọn hướng dẫn Web Growth Guard. Tiện ích chỉ giải thích, bạn tự quyết định cách sửa.
@@ -69,4 +69,4 @@ The optional `npm run test:host` step downloads VS Code 1.148.0 and tests the in
 
 [Open an issue](https://github.com/autominhlinh/web-growth-guard-vscode/issues) with a minimal fictional snippet, OS, VS Code version, expected and observed result. Remove real addresses, tokens, personal data and private paths. For checking built pages outside the editor, see [Web Growth Guard](https://github.com/autominhlinh/web-growth-guard).
 
-0.2.0 is a source preview. Pricing is Free. MIT license. See [the release checklist](docs/release-checklist.md) for the current publication status. See THIRD_PARTY_NOTICES.txt for bundled libraries.
+Version 0.2.0 · Free · MIT license. See THIRD_PARTY_NOTICES.txt for bundled libraries.
