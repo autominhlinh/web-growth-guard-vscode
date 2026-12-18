@@ -1,0 +1,9 @@
+{
+  "webGrowthGuard.check": "Kiểm tra HTML hiện tại",
+  "webGrowthGuard.pair": "So sánh hai bản dịch đang mở",
+  "webGrowthGuard.example": "Mở ví dụ có lỗi",
+  "webGrowthGuard.clear": "Xóa kết quả kiểm tra",
+  "webGrowthGuard.live": "Kiểm tra trình soạn thảo HTML đang mở sau khi tạm ngừng gõ. Tắt nếu chỉ muốn chạy thủ công.",
+  "webGrowthGuard.language": "Ngôn ngữ thông báo. Chế độ tự động theo giao diện VS Code.",
+  "webGrowthGuard.baseline": "So sánh canonical với cửa sổ bên kia"
+}

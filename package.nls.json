@@ -1,0 +1,9 @@
+{
+  "webGrowthGuard.check": "Check current HTML",
+  "webGrowthGuard.pair": "Compare two open translations",
+  "webGrowthGuard.example": "Open an example with mistakes",
+  "webGrowthGuard.clear": "Clear findings",
+  "webGrowthGuard.live": "Check the active HTML editor after typing pauses. Turn off for manual checks.",
+  "webGrowthGuard.language": "Language for findings and reports. Auto follows the VS Code display language.",
+  "webGrowthGuard.baseline": "Compare canonical with the other editor"
+}

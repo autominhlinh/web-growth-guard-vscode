@@ -1,0 +1,120 @@
+{
+  "name": "web-growth-guard",
+  "displayName": "Web Growth Guard",
+  "publisher": "autominhlinh",
+  "description": "Check HTML for SEO mistakes while editing. Compare two translations and spot missing hreflang return links locally.",
+  "version": "0.2.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages"
+  ],
+  "icon": "mark128.png",
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "activationEvents": [
+    "onLanguage:html"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "webGrowthGuard.check",
+        "title": "%webGrowthGuard.check%",
+        "category": "Web Growth Guard"
+      },
+      {
+        "command": "webGrowthGuard.pair",
+        "title": "%webGrowthGuard.pair%",
+        "category": "Web Growth Guard"
+      },
+      {
+        "command": "webGrowthGuard.example",
+        "title": "%webGrowthGuard.example%",
+        "category": "Web Growth Guard"
+      },
+      {
+        "command": "webGrowthGuard.clear",
+        "title": "%webGrowthGuard.clear%",
+        "category": "Web Growth Guard"
+      },
+      {
+        "command": "webGrowthGuard.baseline",
+        "title": "%webGrowthGuard.baseline%",
+        "category": "Web Growth Guard"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "webGrowthGuard.check",
+          "when": "editorLangId == html",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Web Growth Guard",
+      "properties": {
+        "webGrowthGuard.live": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "%webGrowthGuard.live%"
+        },
+        "webGrowthGuard.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "vi",
+            "en"
+          ],
+          "default": "auto",
+          "scope": "window",
+          "description": "%webGrowthGuard.language%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "build": "esbuild src/extension.js src/worker.js --bundle --platform=node --target=node18 --external:vscode --outdir=dist --minify --legal-comments=inline",
+    "package:local": "vsce package --no-dependencies",
+    "test:host": "node tests/run-host.js"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "4.0.0",
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.25.12"
+  },
+  "dependencies": {
+    "parse5": "7.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/autominhlinh/web-growth-guard-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/autominhlinh/web-growth-guard-vscode/issues"
+  },
+  "homepage": "https://github.com/autominhlinh/web-growth-guard-vscode#readme",
+  "keywords": [
+    "html",
+    "seo",
+    "hreflang",
+    "canonical",
+    "accessibility"
+  ]
+}

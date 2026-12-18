@@ -1,0 +1,104 @@
+{
+  "ALT": [
+    "Explain image text",
+    "Cách mô tả ảnh",
+    "If the image conveys meaning, describe what matters, e.g. alt=\"Green tea in a white cup\". Use alt=\"\" only for decoration. For an image link, describe its destination.",
+    "Nếu ảnh mang thông tin, hãy mô tả điểm chính, ví dụ alt=\"Trà xanh trong tách trắng\". Chỉ dùng alt=\"\" cho ảnh trang trí. Nếu ảnh là liên kết, mô tả đích đến."
+  ],
+  "NOINDEX": [
+    "Review indexing intent",
+    "Xem mục đích chặn lập chỉ mục",
+    "Keep noindex on pages you want excluded. For a public page, review robots, Googlebot and the X-Robots-Tag response header before changing anything. Use access controls for private content.",
+    "Giữ noindex nếu muốn trang không xuất hiện trong kết quả tìm kiếm. Với trang công khai, kiểm tra robots, Googlebot và header X-Robots-Tag trước khi sửa. Dùng kiểm soát truy cập cho nội dung riêng tư."
+  ],
+  "LANG": [
+    "Set the document language",
+    "Khai báo ngôn ngữ",
+    "Use the primary language of this page on the root element, e.g. <html lang=\"vi\">. Mark passages in another language separately.",
+    "Đặt ngôn ngữ chính ở thẻ gốc, ví dụ <html lang=\"vi\">. Đánh dấu riêng đoạn dùng ngôn ngữ khác."
+  ],
+  "TITLE": [
+    "Review the page title",
+    "Kiểm tra tiêu đề trang",
+    "Keep one title inside head. Name the page before the site, e.g. <title>Brewing green tea | Tea journal</title>.",
+    "Giữ một title trong head. Đặt chủ đề trước tên website, ví dụ <title>Cách pha trà xanh | Nhật ký trà</title>."
+  ],
+  "DESCRIPTION_MISSING_OR_AMBIGUOUS": [
+    "Write a description",
+    "Viết mô tả",
+    "Keep one meta name=\"description\" in head. Fill its content attribute with a short summary specific to this page.",
+    "Giữ một thẻ meta name=\"description\" trong head. Viết tóm tắt riêng cho trang vào thuộc tính content."
+  ],
+  "H1": [
+    "Review heading structure",
+    "Rà soát tiêu đề chính",
+    "Give the main content a clear heading. Check the reading order and use h2 for sections under the main heading.",
+    "Đặt tiêu đề rõ nghĩa cho nội dung chính. Kiểm tra thứ tự đọc và dùng h2 cho từng mục dưới tiêu đề chính."
+  ],
+  "CANONICAL_COUNT": [
+    "Pick a canonical",
+    "Chọn canonical",
+    "Check the template and SEO plugin for competing tags. Keep one link rel=\"canonical\" in head pointing to the preferred URL.",
+    "Kiểm tra giao diện và plugin SEO xem có sinh thẻ trùng. Giữ một link rel=\"canonical\" trong head trỏ về URL ưu tiên."
+  ],
+  "CANONICAL_URL": [
+    "Check the canonical URL",
+    "Kiểm tra URL canonical",
+    "Use the full preferred URL, e.g. https://example.invalid/tea/. Check protocol and path. Keep credentials out of URLs.",
+    "Dùng URL ưu tiên đầy đủ, ví dụ https://example.invalid/tea/. Kiểm tra giao thức và đường dẫn. Không đưa thông tin đăng nhập vào URL."
+  ],
+  "CANONICAL_MISMATCH": [
+    "Compare the intended paths",
+    "Đối chiếu đường dẫn",
+    "Check host, path, query and trailing slash against the other editor. Confirm any migration before copying the old URL.",
+    "Đối chiếu tên miền, đường dẫn, truy vấn và dấu gạch chéo cuối với cửa sổ kia. Xác nhận việc chuyển URL trước khi chép URL cũ."
+  ],
+  "OG": [
+    "Complete the sharing preview",
+    "Bổ sung thông tin chia sẻ",
+    "Review og:title, og:type, og:image and og:url together. Use full URLs for the image and page.",
+    "Kiểm tra đồng thời og:title, og:type, og:image và og:url. Dùng URL đầy đủ cho ảnh và trang."
+  ],
+  "JSONLD": [
+    "Check the JSON-LD block",
+    "Kiểm tra khối JSON-LD",
+    "Use double quotes for keys, remove trailing commas and check brackets. Start with a nonempty object or array. Syntax alone cannot validate a schema.",
+    "Dùng dấu nháy kép cho khóa, bỏ dấu phẩy thừa và kiểm tra ngoặc. Dùng đối tượng hoặc mảng có nội dung. Đúng cú pháp chưa đảm bảo đúng schema."
+  ],
+  "JSONLD_LIMIT": [
+    "Review skipped blocks",
+    "Kiểm tra khối bị bỏ qua",
+    "Copy the remaining blocks into smaller temporary HTML buffers and check each separately.",
+    "Chép các khối còn lại vào từng tài liệu HTML tạm nhỏ hơn rồi kiểm tra riêng."
+  ],
+  "HREFLANG_URL": [
+    "Check the alternate link",
+    "Kiểm tra liên kết thay thế",
+    "Set hreflang to the target language and href to its full URL. Verify both against the target page.",
+    "Đặt hreflang theo ngôn ngữ trang đích và href là URL đầy đủ. Đối chiếu cả hai với trang đích."
+  ],
+  "HREFLANG_DUPLICATE": [
+    "Resolve a repeated language",
+    "Xử lý ngôn ngữ bị lặp",
+    "Check whether two URLs compete for the same language. Use regional variants only when the content targets different regions.",
+    "Kiểm tra hai URL cùng dùng một mã ngôn ngữ. Chỉ tách theo vùng nếu nội dung dành cho các vùng khác nhau."
+  ],
+  "HREFLANG_SELF": [
+    "Add the page itself",
+    "Thêm liên kết đến chính trang",
+    "Include a link rel=\"alternate\" with this page’s own language and canonical URL. An x-default fallback does not identify a language.",
+    "Thêm link rel=\"alternate\" dùng ngôn ngữ và canonical của chính trang này. x-default không chỉ định ngôn ngữ."
+  ],
+  "HREFLANG_RECIPROCITY": [
+    "Restore the return link",
+    "Bổ sung liên kết ngược",
+    "In this head, add a link rel=\"alternate\" with the other page’s language and canonical URL. Rerun the comparison in both editors.",
+    "Trong head của trang này, thêm link rel=\"alternate\" dùng ngôn ngữ và canonical của trang kia. So sánh lại hai cửa sổ."
+  ],
+  "MORE": [
+    "Review hidden findings",
+    "Xem các phát hiện còn lại",
+    "Resolve some of the first 100 findings and run the check again to see more.",
+    "Xử lý một số phát hiện trong 100 mục đầu và chạy lại để xem các mục còn lại."
+  ]
+}

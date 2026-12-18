@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try an interactive HTML review with two sample findings from Web Growth Guard for VS Code.">
+<title>Web Growth Guard for VS Code</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2ff;color:#142746;font:18px/1.55 "Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1220px,92%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+header{padding:27px 0;font-weight:650}
+header img{width:42px;vertical-align:middle;margin-right:8px}
+a{color:#284bce;text-underline-offset:.19em}
+:focus-visible{outline:4px solid #cc571c;outline-offset:4px}
+.hero,article{display:grid;grid-template-columns:40fr 60fr;gap:5%;align-items:center;padding:74px 0}
+h1,h2,p{margin:0 0 22px}
+h1{font-size:clamp(54px,5.65vw,86px);line-height:1.01;letter-spacing:-.06em;font-weight:720}
+h2{font-size:36px;line-height:1.1;letter-spacing:-.04em}
+.intro p{max-width:37ch;font-size:20px}
+button{border:0;background:#284bce;color:white;font:inherit;font-weight:650;border-radius:8px;cursor:pointer;padding:14px 21px}
+button:hover{background:#183599}
+.intro a{display:inline-block;padding:12px}
+.editor{background:#142746;color:white;border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 16px 0 #cbd9ff}
+.row{padding:15px 24px;background:#22395f;font-size:16px}
+.row span{color:#d1dcfa}
+.code{position:relative;padding:27px 0;font:clamp(13px,1.23vw,18px)/2 "Cascadia Mono",Consolas,monospace;color:#dce9ff}
+.line{padding:0 20px 0 56px;position:relative;white-space:pre-wrap;overflow-wrap:anywhere}
+.line:before{content:attr(data-n);position:absolute;left:17px;color:#93acda}
+i{color:#6be5cf;font-style:normal}
+em{color:#ffbf83;font-style:normal;text-decoration:underline wavy #ffbf83;text-underline-offset:5px}
+svg{position:absolute;width:14%;bottom:15%;right:2%}
+.findings{border-top:1px solid #47628b;padding:17px 24px 24px;font-size:16px}
+.findings div{margin-top:10px}
+b{color:#ffbf83}
+.good{color:#6be5cf}
+article{border-top:1px solid #bdceef;grid-template-columns:56fr 44fr}
+video{width:100%;border-radius:12px;background:#142746}
+footer{padding:24px 0;border-top:1px solid #bdceef;font-size:16px}
+small{display:block;margin-top:21px}
+.film main,.film header{width:90%}
+.film .hero{padding:20px 0;gap:4%}
+.film h1{font-size:66px}
+.film .intro p{font-size:26px}
+.film .code{font-size:18px}
+.film .findings,.film .row{font-size:20px}
+.film header{font-size:22px;padding:42px 0}
+.film article,.film footer,.film button,.film a,.film small{display:none}
+@media(max-width:1050px){svg{display:none}.hero,article{grid-template-columns:1fr;gap:36px;padding:38px 0}.intro p{max-width:56ch}.code{font-size:17px}}
+@media(max-width:600px){body,header,.row,footer{font-size:15px}header img{width:29px;margin-right:4px}header{gap:4px}.code{font-size:13px}.intro p{font-size:18px}.line{padding:0 10px 0 36px}.line:before{left:8px}.findings,.row{padding:14px}.hero{padding-top:20px}h1{font-size:46px}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div><img src="../mark128.png" alt="">Web Growth Guard</div><a href="https://github.com/autominhlinh/web-growth-guard-vscode">View source</a></header>
+<main>
+<section class="hero">
+<div class="intro">
+<h1>Should this page be in search?</h1>
+<p>Catch a stray noindex tag while editing HTML in VS Code. Try a sample review, then decide which warnings to act on.</p>
+<button type="button" aria-controls="sample">Add sample alt text</button>
+<a href="#watch">Watch demo</a>
+<small>Free for desktop VS Code. English and Vietnamese guidance. No account needed to run checks.</small>
+</div>
+<div class="editor" id="sample">
+<div class="row"><strong>tea-journal.html</strong><span>Illustrated example</span></div>
+<div class="code">
+<div class="line" data-n="03">&lt;head&gt;</div>
+<div class="line" data-n="04">  &lt;title&gt;Tea journal&lt;/title&gt;</div>
+<div class="line" data-n="05">  …</div>
+<div class="line" data-n="07">  &lt;meta name=<i>"robots"</i> content=<em>"noindex"</em>&gt;</div>
+<div class="line" data-n="08">&lt;/head&gt;</div>
+<div class="line" data-n="09">&lt;body&gt;</div>
+<div class="line" data-n="10">  &lt;h1&gt;Tea journal&lt;/h1&gt;</div>
+<div class="line" data-n="11" id="img">  <em>&lt;img src="cup.png"&gt;</em></div>
+<div class="line" data-n="12">&lt;/body&gt;</div>
+<svg viewBox="0 0 150 154" aria-hidden="true">
+<path d="M55 50Q35 33 55 14M84 50Q66 38 84 28" stroke="#6be5cf" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="68" cy="132" rx="65" ry="11" fill="#6583bc"/>
+<path d="M110 78C155 57 151 119 107 111" stroke="white" stroke-width="10" fill="none"/>
+<path d="M16 66H120Q117 133 68 133Q19 133 16 66" fill="white"/>
+<ellipse cx="68" cy="66" rx="49" ry="10" stroke="white" stroke-width="6" fill="#9dd579"/>
+<path d="M52 87Q78 87 79 112Q52 113 52 87" fill="#284bce"/>
+</svg>
+</div>
+<div class="findings" aria-live="polite"><strong id="count">2 findings</strong><div><b>Line 7</b> · Check whether blocking indexing is intentional.</div><div id="note"><b>Line 11</b> · Describe the image if it conveys meaning.</div></div>
+</div>
+</section>
+<article id="watch">
+<video controls playsinline preload="none" poster="preview.png" aria-label="Illustrated review of a sample HTML page with on-screen text" src="demo.mp4"></video>
+<div><h2>Try it in your editor</h2><p>Build the VSIX, install it locally and run <strong>Web Growth Guard: Open an example with mistakes</strong>. Hover over the image and add a description. Keep noindex on previews you want excluded from search.</p>
+<p>For translated pages, open two HTML files side by side to check for missing return links.</p>
+<a href="https://github.com/autominhlinh/web-growth-guard-vscode#local-build">Build from source</a></div>
+</article>
+</main>
+<footer><span>Checks run in memory. No extension telemetry.</span><a href="https://github.com/autominhlinh/web-growth-guard-vscode/issues">Report a technical issue</a></footer>
+<script>
+const btn=document.querySelector('button');
+const line=document.querySelector('#img'),note=document.querySelector('#note');
+const start=line.innerHTML,warning=note.innerHTML;
+let repaired=false;
+btn.onclick=()=>{
+  repaired=!repaired;
+  line.innerHTML=repaired?'  &lt;img src=<i>"cup.png"</i>\n       alt=<i>"Green tea in a white cup"</i>&gt;':start;
+  note.innerHTML=repaired?'<span class="good">Line 11 · Image description added.</span>':warning;
+  document.querySelector('#count').textContent=repaired?'1 finding':'2 findings';
+  btn.textContent=repaired?'Reset sample':'Add sample alt text';
+};
+</script>
+</body>
+</html>

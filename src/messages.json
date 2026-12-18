@@ -1,0 +1,126 @@
+{
+  "TITLE": [
+    "Use one nonempty title in the head.",
+    "Dùng một tiêu đề có nội dung trong head."
+  ],
+  "DESCRIPTION_MISSING_OR_AMBIGUOUS": [
+    "Use one nonempty meta description.",
+    "Dùng một thẻ meta description có nội dung."
+  ],
+  "CANONICAL_COUNT": [
+    "Choose one canonical link for the page.",
+    "Chọn một liên kết canonical cho trang."
+  ],
+  "CANONICAL_URL": [
+    "Review the canonical. Use an absolute HTTP(S) URL without credentials.",
+    "Kiểm tra canonical. Dùng URL HTTP(S) tuyệt đối, không chứa thông tin đăng nhập."
+  ],
+  "LANG": [
+    "Declare the page language on the html element.",
+    "Khai báo ngôn ngữ trang trên thẻ html."
+  ],
+  "NOINDEX": [
+    "Indexing is blocked by a robots tag. Check whether this is intentional.",
+    "Thẻ robots chặn lập chỉ mục. Kiểm tra xem đây có phải chủ ý của bạn."
+  ],
+  "H1": [
+    "Review the main heading. Prefer one descriptive H1.",
+    "Kiểm tra tiêu đề chính. Nên có một H1 mô tả rõ nội dung."
+  ],
+  "ALT": [
+    "Describe the image or use alt=\"\" for a decorative image.",
+    "Mô tả ảnh hoặc dùng alt=\"\" cho ảnh trang trí."
+  ],
+  "OG": [
+    "Review Open Graph title, type, image and URL. Use absolute image and page URLs.",
+    "Kiểm tra title, type, image và url của Open Graph. Dùng URL tuyệt đối cho ảnh và trang."
+  ],
+  "JSONLD": [
+    "Check JSON syntax and use a nonempty object or array.",
+    "Kiểm tra cú pháp JSON và dùng đối tượng hoặc mảng có nội dung."
+  ],
+  "JSONLD_LIMIT": [
+    "Stopped checking JSON-LD after 50 blocks or 250,000 characters.",
+    "Đã dừng kiểm tra JSON-LD ở giới hạn 50 khối hoặc 250.000 ký tự."
+  ],
+  "HREFLANG_URL": [
+    "Provide a language and an absolute alternate URL.",
+    "Điền mã ngôn ngữ và URL thay thế tuyệt đối."
+  ],
+  "HREFLANG_DUPLICATE": [
+    "Review repeated hreflang values in the same document.",
+    "Kiểm tra mã hreflang trùng trong cùng trang."
+  ],
+  "HREFLANG_SELF": [
+    "Missing a language-specific alternate pointing to this page.",
+    "Thiếu hreflang theo ngôn ngữ trỏ về chính trang này."
+  ],
+  "HREFLANG_RECIPROCITY": [
+    "Missing a language-specific link to the other page’s canonical URL.",
+    "Thiếu hreflang theo ngôn ngữ trỏ đến canonical của trang kia."
+  ],
+  "LIMIT": [
+    "Skipped. Use a smaller HTML document (512 Ki UTF-16 units, 24,000 nodes).",
+    "Đã bỏ qua. Dùng HTML nhỏ hơn (524.288 đơn vị UTF-16, 24.000 nút)."
+  ],
+  "PAIR_INPUT": [
+    "Use two complete HTML pages with distinct, valid absolute canonicals.",
+    "Chọn hai trang HTML hoàn chỉnh với canonical tuyệt đối, hợp lệ và khác nhau."
+  ],
+  "PAIR_OPEN": [
+    "Open exactly two HTML editors side by side, then try again.",
+    "Hiển thị đúng hai tệp HTML cạnh nhau rồi thử lại."
+  ],
+  "PAIR_OK": [
+    "Both pages declare self and reciprocal language links.",
+    "Cả hai trang đều có liên kết ngôn ngữ tự tham chiếu và liên kết qua lại."
+  ],
+  "PAIR_BAD": [
+    "Check language links in Problems.",
+    "Kiểm tra liên kết ngôn ngữ trong bảng Problems."
+  ],
+  "HTML": [
+    "Open an HTML document first.",
+    "Hãy mở tài liệu HTML trước."
+  ],
+  "FAILED": [
+    "Could not parse the document. No result is available.",
+    "Không thể phân tích tài liệu. Chưa có kết quả."
+  ],
+  "MORE": [
+    "More findings omitted after 100.",
+    "Chỉ hiển thị 100 phát hiện đầu tiên."
+  ],
+  "FRAGMENT": [
+    "Fragment. Only present elements checked.",
+    "Đoạn HTML. Chỉ kiểm tra phần tử hiện có."
+  ],
+  "COUNT": [
+    "Findings",
+    "Phát hiện"
+  ],
+  "REPORT": [
+    "Local HTML check. Open Problems to review.",
+    "Kiểm tra HTML tại máy. Mở Problems để xem."
+  ],
+  "BASE_BAD": [
+    "Canonical differs from the other editor. Check the active page.",
+    "Canonical khác bản chuẩn ở cửa sổ kia. Hãy kiểm tra trang đang chọn."
+  ],
+  "BASE_OK": [
+    "The two canonical URLs match.",
+    "Hai URL canonical trùng nhau."
+  ],
+  "BASE_INPUT": [
+    "Use two complete HTML pages, each with one absolute canonical.",
+    "Mở hai trang HTML hoàn chỉnh, mỗi trang có một canonical tuyệt đối."
+  ],
+  "CANONICAL_MISMATCH": [
+    "Canonical differs from the other visible document. Verify the intended URL.",
+    "Canonical khác bản chuẩn ở cửa sổ kia. Kiểm tra URL dự kiến."
+  ],
+  "SLOW": [
+    "Check stopped after two seconds. Try a smaller document.",
+    "Đã dừng sau hai giây. Hãy thử tài liệu nhỏ hơn."
+  ]
+}

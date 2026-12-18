@@ -1,0 +1,10 @@
+**/*
+!package.json
+!package.nls.json
+!package.nls.vi.json
+!dist/extension.js
+!dist/worker.js
+!LICENSE
+!README.md
+!THIRD_PARTY_NOTICES.txt
+!mark128.png
