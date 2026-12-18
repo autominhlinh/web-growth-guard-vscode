@@ -89,7 +89,6 @@ async function run(){
  await cfg.update('live',true,v.ConfigurationTarget.Global);
  await cfg.update('language','en',v.ConfigurationTarget.Global);
  phase='limits';
- const huge=await open('<img>'+'x'.repeat(524288));
  // Check the transition out of a skipped document without logging buffer contents.
  const active=d=>v.window.activeTextEditor?.document===d;
  const trace=(stage,d)=>console.log('WGG transition',stage,JSON.stringify({
@@ -97,9 +96,25 @@ async function run(){
    live:v.workspace.getConfiguration('webGrowthGuard').get('live'),
    findings:items(d).length,alt:has(d,'ALT')
  }));
+ // A named HTML fixture gives the editor a stable language even on a long line.
+ // Keep all edits in memory. The two files in the isolated harness start empty.
+ async function htmlEditor(name,text) {
+   const uri=v.Uri.file(path.join(__dirname,name+'.html'));
+   fs.writeFileSync(uri.fsPath,'',{flag:'wx'});
+   const doc=await v.workspace.openTextDocument(uri);
+   const editor=await v.window.showTextDocument(doc,{preview:false,viewColumn:v.ViewColumn.Active});
+   trace('before-'+name,doc);
+   assert.equal(doc.languageId,'html','language for '+name);
+   assert.ok(active(doc),'focus for '+name);
+   await change(editor,text);
+   assert.ok(doc.isDirty && doc.getText()===text,'unsaved fixture '+name);
+   return editor;
+ }
+ const huge=await htmlEditor('oversized','<img>'+'x'.repeat(524288));
+ trace('oversized',huge.document);
  await until(()=>active(huge.document) && huge.document.languageId==='html','oversized HTML active');
  await cmd('check');record('large buffer skipped',items(huge.document).length===0);
- const privateDoc=await open('<img src="FICTIONAL_PRIVATE_MARKER">');
+ const privateDoc=await htmlEditor('small','<img src="FICTIONAL_PRIVATE_MARKER">');
  const target=privateDoc.document;
  trace('opened',target);
  await until(()=>active(target) && target.languageId==='html','new HTML editor active');
@@ -112,6 +127,7 @@ async function run(){
    await until(()=>has(target,'ALT'),'explicit check on new editor');
    trace('manual',target);
  } finally {trace('finished',target);}
+ assert.equal(fs.readFileSync(target.uri.fsPath,'utf8'),'','sample text stayed in memory');
  record('no text in findings',!JSON.stringify(items(privateDoc.document)).includes('FICTIONAL_PRIVATE_MARKER'));
  record('English',items(privateDoc.document)[0].message.includes('Describe the image'));
  record('no edits on check',privateDoc.document.getText()==='<img src="FICTIONAL_PRIVATE_MARKER">');
