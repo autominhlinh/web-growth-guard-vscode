@@ -90,9 +90,28 @@ async function run(){
  await cfg.update('language','en',v.ConfigurationTarget.Global);
  phase='limits';
  const huge=await open('<img>'+'x'.repeat(524288));
+ // Check the transition out of a skipped document without logging buffer contents.
+ const active=d=>v.window.activeTextEditor?.document===d;
+ const trace=(stage,d)=>console.log('WGG transition',stage,JSON.stringify({
+   active:active(d),html:d.languageId==='html',untitled:d.isUntitled,closed:d.isClosed,
+   live:v.workspace.getConfiguration('webGrowthGuard').get('live'),
+   findings:items(d).length,alt:has(d,'ALT')
+ }));
+ await until(()=>active(huge.document) && huge.document.languageId==='html','oversized HTML active');
  await cmd('check');record('large buffer skipped',items(huge.document).length===0);
  const privateDoc=await open('<img src="FICTIONAL_PRIVATE_MARKER">');
- await delay(300); await v.window.showTextDocument(privateDoc.document,{preview:false}); await delay(300); await cmd('check'); await until(()=>has(privateDoc.document,'ALT'),'explicit check on new editor');
+ const target=privateDoc.document;
+ trace('opened',target);
+ await until(()=>active(target) && target.languageId==='html','new HTML editor active');
+ try {
+   await until(()=>has(target,'ALT'),'live check after oversized document');
+   trace('live',target);
+   await cmd('clear');
+   record('clear before explicit check',items(target).length===0);
+   await cmd('check');
+   await until(()=>has(target,'ALT'),'explicit check on new editor');
+   trace('manual',target);
+ } finally {trace('finished',target);}
  record('no text in findings',!JSON.stringify(items(privateDoc.document)).includes('FICTIONAL_PRIVATE_MARKER'));
  record('English',items(privateDoc.document)[0].message.includes('Describe the image'));
  record('no edits on check',privateDoc.document.getText()==='<img src="FICTIONAL_PRIVATE_MARKER">');
