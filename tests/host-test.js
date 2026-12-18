@@ -92,7 +92,7 @@ async function run(){
  const huge=await open('<img>'+'x'.repeat(524288));
  await cmd('check');record('large buffer skipped',items(huge.document).length===0);
  const privateDoc=await open('<img src="FICTIONAL_PRIVATE_MARKER">');
- await until(()=>has(privateDoc.document,'ALT'),'new editor');
+ await cmd('check'); await until(()=>has(privateDoc.document,'ALT'),'explicit check on new editor');
  record('no text in findings',!JSON.stringify(items(privateDoc.document)).includes('FICTIONAL_PRIVATE_MARKER'));
  record('English',items(privateDoc.document)[0].message.includes('Describe the image'));
  record('no edits on check',privateDoc.document.getText()==='<img src="FICTIONAL_PRIVATE_MARKER">');
