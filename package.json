@@ -116,5 +116,17 @@
     "hreflang",
     "canonical",
     "accessibility"
+  ],
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#142746",
+    "theme": "dark"
+  },
+  "badges": [
+    {
+      "url": "https://github.com/autominhlinh/web-growth-guard-vscode/actions/workflows/checks.yml/badge.svg",
+      "href": "https://github.com/autominhlinh/web-growth-guard-vscode/actions/workflows/checks.yml",
+      "description": "CI"
+    }
   ]
 }

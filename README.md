@@ -2,7 +2,7 @@
 
 Check static HTML in VS Code as you type. See which line blocks indexing, compare two translations for missing hreflang links, or catch an unexpected canonical before you ship. Free, open source and local.
 
-[Illustrated walkthrough](docs/preview.png) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build)
+[Illustrated walkthrough](docs/preview.png) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build) · [Privacy](docs/privacy.html) · [Privacy in Vietnamese](docs/privacy-vi.html)
 
 ![Illustration of two findings in a sample tea journal page](docs/preview.png)
 
@@ -69,4 +69,4 @@ The optional `npm run test:host` step downloads VS Code 1.148.0 and tests the in
 
 [Open an issue](https://github.com/autominhlinh/web-growth-guard-vscode/issues) with a minimal fictional snippet, OS, VS Code version, expected and observed result. Remove real addresses, tokens, personal data and private paths. For checking built pages outside the editor, see [Web Growth Guard](https://github.com/autominhlinh/web-growth-guard).
 
-0.2.0 is a source preview. MIT license. See THIRD_PARTY_NOTICES.txt for bundled libraries.
+0.2.0 is a source preview. Pricing is Free. MIT license. See [the release checklist](docs/release-checklist.md) for the current publication status. See THIRD_PARTY_NOTICES.txt for bundled libraries.
