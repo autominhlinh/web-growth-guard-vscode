@@ -8,7 +8,7 @@ Check static HTML in VS Code as you type. See which line blocks indexing, compar
 
 ## Find your first two issues
 
-1. If you already installed Web Growth Guard, skip the build steps. Otherwise, follow [Local build](#local-build). Open the Command Palette and run **Web Growth Guard: Open an example with mistakes**.
+1. [Install Web Growth Guard for free from Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard) or follow [Local build](#local-build). Open the Command Palette and run **Web Growth Guard: Open an example with mistakes**.
 2. Open **Problems**. Select the image warning and hover over the tag, or use Quick Fix (Ctrl+. on Windows and Linux, Cmd+. on macOS) and choose **Web Growth Guard · Explain image text**. The guide explains what to write. You edit the document yourself.
 3. Add `alt="Green tea in a white cup"` to the sample image. The count should fall from two to one with live checks on. Keep `noindex` if the preview should stay out of search results. It does not protect confidential content.
 
