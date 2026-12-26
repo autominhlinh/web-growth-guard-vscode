@@ -1,0 +1,45 @@
+name: AI Change Guard
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify the pinned reviewer and compare trees without executing candidate code
+        run: |
+          curl --fail --silent --show-error --location --proto '=https' --max-time 60 \
+            https://github.com/autominhlinh/web-growth-guard-examples/releases/download/change-guard-v0.3.0/ai-change-guard-skill-0.3.0.zip -o guard.zip
+          echo 'ea4d500b97691ca016f20b54de21b60ea892a1e642381c07a78091ba0bb1bea0  guard.zip' | sha256sum -c -
+          unzip -q guard.zip -d trusted
+          cat > policy.json <<'JSON'
+          {"allow": ["README.md", "LICENSE", "tests/", ".github/workflows/guard.yml", "src/", "docs/", "examples/", "package.json", "package-lock.json", "package.nls.json", "package.nls.vi.json", "mark128.png", ".gitignore", ".vscodeignore", "THIRD_PARTY_NOTICES.txt"], "protect": [".env"], "checks": [], "maxChanges": 30}
+          JSON
+          status=0
+          node trusted/ai-change-guard/scripts/guard.mjs ci baseline candidate policy.json > verdict.json || status=$?
+          node - "$status" <<'JS'
+          const r = require('./verdict.json')
+          const exit = {PASS:0,UNCHANGED:0,REVIEW:3,BLOCK:1}[r.gate]
+          if (exit !== Number(process.argv[2]) || !Array.isArray(r.findings)) process.exit(1)
+          const codes = r.findings.map(f => f.code)
+          if (codes.some(c => typeof c !== 'string' || !/^[A-Z0-9_]+$/.test(c))) process.exit(1)
+          const summary = 'AI Change Guard 0.3.0 (advisory) · ' + r.gate + ' · ' + (codes.join(', ') || 'No findings')
+          require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary)
+          console.log(summary)
+          if (exit) console.log('::warning::Review this change manually before merging.')
+          JS
