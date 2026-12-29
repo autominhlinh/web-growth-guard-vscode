@@ -2,13 +2,9 @@
 
 Run local SEO checks on static HTML in VS Code as you type. See which line blocks indexing, compare two translations for missing hreflang links, or catch an unexpected canonical before you ship. Free, open source and local.
 
-[Interactive demo](https://autominhlinh.github.io/web-growth-guard-vscode/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard-vscode/vi/) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build) · [Privacy](https://autominhlinh.github.io/web-growth-guard-vscode/privacy.html) · [Privacy in Vietnamese](https://autominhlinh.github.io/web-growth-guard-vscode/privacy-vi.html)
+**[Install from VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard)** · [Interactive demo](https://autominhlinh.github.io/web-growth-guard-vscode/) · [Tiếng Việt](https://autominhlinh.github.io/web-growth-guard-vscode/vi/) · [Watch the demo](https://raw.githubusercontent.com/autominhlinh/web-growth-guard-vscode/main/docs/demo.mp4) · [Example HTML](examples/) · [Build from source](#local-build) · [Privacy](https://autominhlinh.github.io/web-growth-guard-vscode/privacy.html) · [Privacy in Vietnamese](https://autominhlinh.github.io/web-growth-guard-vscode/privacy-vi.html)
 
 ![Illustration of two findings in a sample tea journal page](docs/preview.png)
-
-## Check a WordPress export before release
-
-[Walk through a noindex tag and a broken hreflang pair](https://autominhlinh.github.io/web-growth-guard-vscode/guides/wordpress-seo-checks/) with four fictional HTML files. Start with the staging page, then compare English and Vietnamese exports. The checker reads the HTML open in your editor. It cannot inspect HTTP headers or change WordPress settings.
 
 ## Find your first two issues
 
@@ -17,6 +13,10 @@ Run local SEO checks on static HTML in VS Code as you type. See which line block
 3. Add `alt="Green tea in a white cup"` to the sample image. The count should fall from two to one with live checks on. Keep `noindex` if the preview should stay out of search results. It does not protect confidential content.
 
 Try [en.html](examples/en.html) and [vi-missing.html](examples/vi-missing.html) side by side. Compare the translations, then replace the second editor with [vi-fixed.html](examples/vi-fixed.html) and compare again.
+
+## Check a WordPress export before release
+
+[Walk through a noindex tag and a broken hreflang pair](https://autominhlinh.github.io/web-growth-guard-vscode/guides/wordpress-seo-checks/) with four fictional HTML files. Start with the staging page, then compare English and Vietnamese exports. The checker reads the HTML open in your editor. It cannot inspect HTTP headers or change WordPress settings.
 
 ## Dùng thử bằng tiếng Việt
 
@@ -74,3 +74,5 @@ The optional `npm run test:host` step downloads VS Code 1.148.0 and tests the in
 [Open an issue](https://github.com/autominhlinh/web-growth-guard-vscode/issues) with a minimal fictional snippet, OS, VS Code version, expected and observed result. Remove real addresses, tokens, personal data and private paths. For checking built pages outside the editor, see [Web Growth Guard](https://github.com/autominhlinh/web-growth-guard).
 
 Version 0.2.1 · Free · MIT license. See THIRD_PARTY_NOTICES.txt for bundled libraries.
+
+[Contributor guide](https://github.com/autominhlinh/web-growth-guard-vscode/blob/main/CONTRIBUTING.md)
